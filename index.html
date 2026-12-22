@@ -2742,7 +2742,8 @@ for(const e of document.querySelectorAll('[placeholder],[title],[aria-label]'))f
 const mo=new MutationObserver(()=>{if(de)run()}),b=document.getElementById('bLang');
 b.onclick=()=>{de=!de;document.documentElement.lang=de?'de':'tr';b.textContent=de?'TR':'DE';b.setAttribute('aria-label',de?'Türkçe':'Deutsch');run();document.title=de?'Zusammen schauen':'Birlikte İzle'};
 mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});
-const q=document.getElementById('gq'),go=()=>{const v=q.value.trim();if(!v)return;const u=/^https?:\/\/\S+$/i.test(v)?v:/^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(v)?'https://'+v:'https://www.google.com/search?q='+encodeURIComponent(v)+(de?'&hl=de':'&hl=tr');window.open(u,'_blank','noopener,noreferrer')};
+const q=document.getElementById('gq'),go=()=>{const v=q.value.trim();if(!v)return;const u=/^https?:\/\/\S+$/i.test(v)?v:/^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(v)?'https://'+v:'https://www.google.com/search?q='+encodeURIComponent(v)+(de?'&hl=de':'&hl=tr');if(/^https:\/\/((www\.|m\.)?youtube\.com\/(watch|shorts|live|embed)|youtu\.be\/|drive\.google\.com\/(file|open|uc))|^https?:\/\/\S+\.(mp4|webm)(\?\S*)?$/i.test(u)){document.getElementById('url').value=u;q.value='';document.getElementById('bLoad').click();return}
+window.open(u,'_blank','noopener,noreferrer')};
 document.getElementById('gGo').onclick=go;q.onkeydown=e=>{if(e.key==='Enter')go()}})();
 </script>
 <style>
